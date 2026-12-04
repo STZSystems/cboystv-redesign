@@ -15,13 +15,20 @@
   <!-- Preloader -->
   <div class="loader" aria-hidden="true">
     <div class="loader__inner">
-      <div class="loader__word"><span>C</span><span>B</span><span>O</span><span>Y</span><span>S</span><span class="red">T</span><span class="red">V</span></div>
+      <div class="loader__vortex"><canvas class="loader__canvas"></canvas><img class="loader__logo" src="https://cboystv.com/cdn/shop/files/Black-Friday-2026-Website-Logo-2.png?width=600" alt="" /></div>
       <div class="loader__bar"><i></i></div>
       <div class="loader__count mono">000</div>
     </div>
   </div>
 
   <div class="grain" aria-hidden="true"></div>
+  <canvas class="trail" aria-hidden="true"></canvas>
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <filter id="liquid" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="3" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
   <div class="cursor" aria-hidden="true"><span></span></div>
 
   <!-- Promo bar -->
@@ -35,7 +42,7 @@
   <!-- Nav -->
   <header class="nav">
     <a href="#top" class="nav__logo" aria-label="CboysTV home">
-      <span class="logo-mark">⚡</span><b>CBOYS</b><b class="red">TV</b>
+      <img class="nav__logo-img" src="https://cboystv.com/cdn/shop/files/Black-Friday-2026-Website-Logo-2.png?width=600" alt="CboysTV" />
     </a>
     <nav class="nav__links">
       <a href="#shop" data-hover>Shop</a>
@@ -60,8 +67,15 @@
     <!-- HERO -->
     <section class="hero">
       <canvas class="hero__canvas"></canvas>
-      <div class="hero__media">
-        <img src="https://cboystv.com/cdn/shop/files/Vintage-Hunting-Camo-Hoodie-Back.jpg?width=1500" alt="Deadwood Steeze Camo Hoodie" />
+      <div class="hero__orb">
+        <svg class="orb__rings" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="196" class="r1" /><circle cx="200" cy="200" r="182" class="r2" /><circle cx="200" cy="200" r="168" class="r3" />
+        </svg>
+        <div class="hero__media">
+          <video autoplay muted loop playsinline poster="https://cboystv.com/cdn/shop/files/preview_images/67149169f50a4749b202ac399473b257.thumbnail.0000000000_800x.jpg">
+            <source src="https://cboystv.com/cdn/shop/videos/c/vp/67149169f50a4749b202ac399473b257/67149169f50a4749b202ac399473b257.HD-1080p-4.8Mbps-103811613.mp4?v=0" type="video/mp4" />
+          </video>
+        </div>
       </div>
       <div class="hero__content">
         <p class="eyebrow mono reveal-up"><span class="dot"></span> Drop 12 · Winter '26 · Live now</p>
@@ -101,9 +115,11 @@
       </div>
     </div>
 
+    <div class="ribbon ribbon--a" aria-hidden="true"><svg viewBox="0 0 1600 260" preserveAspectRatio="none"><path class="rb rb1"/><path class="rb rb2"/><path class="rb rb3"/></svg></div>
+
     <!-- GIVEAWAY -->
     <section class="giveaway" id="giveaway">
-      <div class="giveaway__bg" aria-hidden="true"></div>
+      <div class="giveaway__bg" aria-hidden="true"><i></i></div>
       <div class="container">
         <div class="section-head">
           <p class="eyebrow mono reveal-up">// Ends Sunday midnight</p>
@@ -148,6 +164,8 @@
         </div>
       </div>
     </section>
+
+    <div class="ribbon ribbon--b" aria-hidden="true"><svg viewBox="0 0 1600 260" preserveAspectRatio="none"><path class="rb rb1"/><path class="rb rb2"/><path class="rb rb3"/></svg></div>
 
     <!-- COLLECTIONS -->
     <section class="collections" id="shop">
@@ -240,6 +258,8 @@
         <div class="brands__progress"><i></i></div>
       </div>
     </section>
+
+    <div class="ribbon ribbon--c" aria-hidden="true"><svg viewBox="0 0 1600 260" preserveAspectRatio="none"><path class="rb rb1"/><path class="rb rb2"/><path class="rb rb3"/></svg></div>
 
     <!-- WATCH -->
     <section class="watch" id="watch">

@@ -6,16 +6,17 @@ An unofficial homepage redesign concept for the [CboysTV](https://cboystv.com/) 
 
 ## What's in it
 
-- **Preloader**: the CboysTV wordmark animates in letter by letter while a counter loads, then the page wipes open.
-- **Hero**: oversized "LIFE WIDE OPEN" type that slides up into place, an image reveal, scroll parallax, and a canvas of drifting dust and embers that reacts to the mouse.
-- **Spinning giveaway badge** and a **scroll-reactive marquee** that speeds up and skews as you scroll.
-- **Christmas Gift Weekend countdown** with flip-clock digits, prize cards with 3D tilt and a spotlight that follows the mouse, and an animated entries meter.
-- **Shop by category** tiles with zoom-on-hover; clicking a tile filters the product grid.
-- **Product grid** with front/back image swap on hover, an animated filter pill, and **Quick add**: the product image flies into the cart icon.
-- **Slide-out cart** with quantity controls, a free-shipping progress bar and a running count of giveaway entries.
-- **Brands section** (LWO Gear, Reckless Golf, Hunt SZN) that scrolls sideways as you scroll down.
-- **Channel section** for the latest YouTube videos, a newsletter sign-up, and a large outline footer wordmark.
-- Custom cursor, film grain, a nav that hides on scroll, a mobile menu, a mobile layout, and support for reduced motion.
+Uses the real CboysTV logo and the store's own giveaway video, products and categories. Only the look and the motion are new, all built around swirls:
+
+- **Vortex loader**: spiral arms of red and cream particles drain into the centre while the CboysTV logo spins in; the page then opens through an expanding circle.
+- **Flow-field hero**: thousands of silky red and cream trails swirl around a whirlpool. Moving the mouse stirs up a second whirlpool.
+- **Giveaway video orb**: the store's giveaway video plays inside a morphing, slowly turning blob ringed by spinning orbit lines.
+- **Letters swirl into place**: the hero letters fly in from all sides and spin into position, and section headings spin in letter by letter.
+- **Scroll-drawn ribbons**: looping red and cream swirls between sections draw themselves as you scroll.
+- **Ring-dial countdown**: Christmas Gift Weekend time left shown as glowing rings with orbiting dashes; each number spins in when it changes.
+- **Swirling borders**: buttons, the logo plate, prize cards, product cards and category tiles have a conic-gradient edge that spins.
+- **Liquid hover**: category, brand and video images ripple like liquid when hovered, then settle.
+- **Swirl cursor trail**, a scroll-reactive marquee, products that spiral into view, fly-to-cart, a slide-out cart, a sideways-scrolling brands section, a mobile menu and reduced-motion support.
 
 ## Notes
 

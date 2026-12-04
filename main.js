@@ -38,17 +38,38 @@
     </article>`).join('');
 
   /* ---------------- Loader ---------------- */
-  $$('.loader__word span').forEach((s, i) => s.style.setProperty('--i', i));
   const bar = $('.loader__bar i'), cnt = $('.loader__count');
-  let pct = 0;
+  let pct = 0, loaderOn = true;
   const tick = () => {
-    pct = Math.min(100, pct + Math.random() * 9 + 3);
+    pct = Math.min(100, pct + Math.random() * 5 + 2.5);
     bar.style.width = pct + '%';
     cnt.textContent = String(Math.floor(pct)).padStart(3, '0');
-    if (pct < 100) setTimeout(tick, reduced ? 0 : 60);
-    else setTimeout(() => { document.body.classList.add('loaded'); document.body.classList.remove('is-loading'); countStats(); }, 350);
+    if (pct < 100) setTimeout(tick, reduced ? 0 : 70);
+    else setTimeout(() => { document.body.classList.add('loaded'); document.body.classList.remove('is-loading'); countStats(); setTimeout(() => (loaderOn = false), 1400); }, 500);
   };
   tick();
+
+  // Vortex behind the logo: spiral arms that drain into the centre
+  {
+    const lc = $('.loader__canvas'), lx = lc.getContext('2d');
+    const sz = () => { lc.width = lc.offsetWidth * 1.5; lc.height = lc.offsetHeight * 1.5; };
+    sz();
+    const motes = Array.from({ length: 420 }, (_, i) => ({ a: (i % 6) / 6 * Math.PI * 2 + Math.random() * .5, r: Math.random(), s: Math.random() * .004 + .002, red: i % 6 < 2 }));
+    const draw = () => {
+      if (!loaderOn) return;
+      const w = lc.width, h = lc.height, R = Math.min(w, h) * .48;
+      lx.fillStyle = 'rgba(10,10,10,.18)'; lx.fillRect(0, 0, w, h);
+      motes.forEach(m => {
+        m.r -= m.s; if (m.r < .04) { m.r = 1; }
+        m.a += .012 / (m.r + .08);
+        const rr = m.r * R, x = w / 2 + Math.cos(m.a + m.r * 5) * rr, y = h / 2 + Math.sin(m.a + m.r * 5) * rr * .62;
+        lx.fillStyle = m.red ? `rgba(252,25,32,${.9 - m.r * .5})` : `rgba(243,237,224,${.6 - m.r * .4})`;
+        lx.fillRect(x, y, 2.2, 2.2);
+      });
+      requestAnimationFrame(draw);
+    };
+    draw();
+  }
 
   /* ---------------- Cursor ---------------- */
   const cur = $('.cursor');
@@ -117,33 +138,83 @@
     requestAnimationFrame(step);
   }
 
-  /* ---------------- Flip countdown ---------------- */
+  /* ---------------- Ring-dial countdown ---------------- */
   const end = (() => {
     const d = new Date(); const sunday = new Date(d); sunday.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7)); sunday.setHours(23, 59, 59, 0);
     return sunday;
   })();
-  const flips = {};
-  $$('.cd__digits').forEach(box => {
-    flips[box.dataset.unit] = [0, 1].map(() => {
-      const f = document.createElement('div'); f.className = 'flip';
-      f.innerHTML = '<div class="top"><span>0</span></div><div class="bottom"><span>0</span></div><div class="flap-top"><span>0</span></div><div class="flap-bot"><span>0</span></div>';
-      box.append(f); f._v = '0'; return f;
-    });
+  const C = 2 * Math.PI * 44, dials = {};
+  $$('.cd__digits').forEach((box, i) => {
+    box.className = 'dial';
+    box.innerHTML = `<svg viewBox="0 0 100 100">
+      ${i === 0 ? '<defs><linearGradient id="dialGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fc1920"/><stop offset="1" stop-color="#f3ede0"/></linearGradient></defs>' : ''}
+      <circle class="orbit" cx="50" cy="50" r="49"/><circle class="orbit fast" cx="50" cy="50" r="49" style="animation-delay:-${i * .6}s"/>
+      <circle class="track" cx="50" cy="50" r="44"/><circle class="prog" cx="50" cy="50" r="44" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>
+      <span class="dial__num">00</span>`;
+    dials[box.dataset.unit] = { num: box.querySelector('.dial__num'), prog: box.querySelector('.prog'), v: null };
   });
-  const setFlip = (f, v) => {
-    if (f._v === v) return;
-    const [top, bot, ft, fb] = f.children;
-    ft.firstChild.textContent = f._v; top.firstChild.textContent = v; fb.firstChild.textContent = v;
-    f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
-    setTimeout(() => { bot.firstChild.textContent = v; ft.firstChild.textContent = v; f.classList.remove('go'); }, 620);
-    f._v = v;
-  };
   const tickCd = () => {
-    let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
-    const vals = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
-    Object.entries(vals).forEach(([k, v]) => String(v).padStart(2, '0').split('').forEach((c, i) => setFlip(flips[k][i], c)));
+    const s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+    const vals = { d: [Math.floor(s / 86400), 7], h: [Math.floor(s % 86400 / 3600), 24], m: [Math.floor(s % 3600 / 60), 60], s: [s % 60, 60] };
+    Object.entries(vals).forEach(([k, [v, max]]) => {
+      const d = dials[k], txt = String(v).padStart(2, '0');
+      d.prog.style.strokeDashoffset = C * (1 - v / max);
+      if (d.v !== txt) { d.num.textContent = txt; d.num.classList.remove('swap'); void d.num.offsetWidth; d.num.classList.add('swap'); d.v = txt; }
+    });
   };
   tickCd(); setInterval(tickCd, 1000);
+
+  /* ---------------- Hero letters swirl into place ---------------- */
+  {
+    let n = 0;
+    $$('.hero__title .word').forEach(w => {
+      w.innerHTML = [...w.textContent].map(ch => {
+        const a = Math.random() * Math.PI * 2, d = 200 + Math.random() * 300;
+        return `<span class="sl" style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;--r:${(Math.random() < .5 ? -1 : 1) * (360 + Math.random() * 360)}deg;--dl:${.35 + n++ * .06}s">${ch}</span>`;
+      }).join('');
+    });
+  }
+
+  /* ---------------- Swirl ribbons drawn by scroll ---------------- */
+  const ribbons = $$('.ribbon').map((rb, ri) => {
+    const paths = $$('.rb', rb).map((p, k) => {
+      const loops = 5 + ri, amp = 95 - k * 18, ph = k * 1.3 + ri;
+      let d = '';
+      for (let i = 0; i <= 400; i++) {
+        const t = i / 400, w = t * Math.PI * 2 * loops + ph;
+        const x = -60 + t * 1720 + Math.sin(w) * amp * 1.15;
+        const y = 130 + Math.cos(w) * amp * .9 + Math.sin(t * Math.PI * 2 + ri) * 40;
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      p.setAttribute('d', d);
+      const L = p.getTotalLength(); if (k < 2) p.style.strokeDasharray = L; p._L = L;
+      return p;
+    });
+    return { rb, paths };
+  });
+  const drawRibbons = () => ribbons.forEach(({ rb, paths }) => {
+    const r = rb.getBoundingClientRect();
+    const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .9)));
+    paths.forEach((p, i) => { if (i < 2) p.style.strokeDashoffset = p._L * (1 - Math.min(1, k * (1 + i * .15))); else p.style.opacity = .45 * k; });
+  });
+
+  /* ---------------- Liquid swirl on image hover ---------------- */
+  {
+    const disp = $('#liquid feDisplacementMap'), turb = $('#liquid feTurbulence');
+    let t0 = 0, active = null;
+    const run = t => {
+      const k = Math.min(1, (t - t0) / 1100);
+      disp.setAttribute('scale', (1 - k) * (1 - k) * 70);
+      turb.setAttribute('baseFrequency', `${.012 + Math.sin(t / 300) * .004} ${.018 + Math.cos(t / 260) * .004}`);
+      if (k < 1) requestAnimationFrame(run); else if (active) active.classList.remove('liquid');
+    };
+    $$('.cat img, .video__thumb img, .brand img').forEach(img => {
+      img.closest('a, article').addEventListener('mouseenter', () => {
+        if (active) active.classList.remove('liquid');
+        active = img; img.classList.add('liquid'); t0 = performance.now(); requestAnimationFrame(run);
+      });
+    });
+  }
 
   /* ---------------- Filters ---------------- */
   const pill = $('.chip__pill');
@@ -224,7 +295,7 @@
 
   /* ---------------- Nav hide/show + scroll effects ---------------- */
   const nav = $('.nav'), marquee = $('.marquee__track'), brands = $('.brands'), track = $('.brands__track'), prog = $('.brands__progress i');
-  const heroMedia = $('.hero__media'), heroTitle = $('.hero__title');
+  const heroMedia = $('.hero__orb'), heroTitle = $('.hero__title');
   let lastY = scrollY, mqX = 0, mqVel = 0;
   const onScroll = () => {
     const y = scrollY;
@@ -246,53 +317,70 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------------- Hero particles (dirt / embers) ---------------- */
+  /* ---------------- Hero flow field (silky swirls) ---------------- */
   const cv = $('.hero__canvas'), ctx = cv.getContext('2d');
-  let W, H, parts = [];
+  let W, H, parts = [], T = 0;
   const dpr = Math.min(2, devicePixelRatio || 1);
+  const mk = () => ({ x: Math.random() * W, y: Math.random() * H, age: Math.random() * 200, red: Math.random() < .3 });
   const resize = () => {
     W = cv.offsetWidth; H = cv.offsetHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    parts = Array.from({ length: Math.round(W * H / 9000) }, () => mk(true));
+    ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, W, H);
+    parts = Array.from({ length: Math.min(1600, Math.round(W * H / 700)) }, mk);
   };
-  const mk = rand => ({
-    x: Math.random() * W, y: rand ? Math.random() * H : H + 10,
-    r: Math.random() * 2.2 + .4, vx: (Math.random() - .5) * .3, vy: -(Math.random() * .6 + .15),
-    a: Math.random() * .6 + .2, red: Math.random() < .22, life: Math.random() * Math.PI * 2,
-  });
   resize(); addEventListener('resize', resize);
-  let mx = -999, my = -999;
-  cv.parentElement.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-  cv.parentElement.addEventListener('mouseleave', () => (mx = my = -999));
+  let mx = -9999, my = -9999, mStr = 0;
+  cv.parentElement.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; mStr = 1; });
+  cv.parentElement.addEventListener('mouseleave', () => (mStr = 0));
+  const field = (x, y) => {
+    // layered sine "noise" -> angle, plus vortices around the video orb and the mouse
+    const a = Math.sin(x * .0042 + T * .6) * 1.6 + Math.cos(y * .0051 - T * .4) * 1.6 + Math.sin((x + y) * .0021 + T * .3) * 1.2;
+    let vx = Math.cos(a), vy = Math.sin(a);
+    const vort = (cx, cy, str, rad) => {
+      const dx = x - cx, dy = y - cy, d = Math.sqrt(dx * dx + dy * dy) + 1, f = str * Math.exp(-d / rad);
+      vx += (-dy / d) * f * 2.2 - (dx / d) * f * .35; vy += (dx / d) * f * 2.2 - (dy / d) * f * .35;
+    };
+    vort(W * (innerWidth > 820 ? .74 : .8), H * .5, 1.6, Math.min(W, H) * .35);
+    if (mStr) vort(mx, my, -2.4 * mStr, 120);
+    return [vx, vy];
+  };
 
-  // Speed lines
-  const lines = Array.from({ length: 14 }, () => ({ y: Math.random(), x: Math.random(), w: Math.random() * 180 + 60, s: Math.random() * 6 + 4 }));
+  /* ---------------- Cursor swirl trail ---------------- */
+  const tr = $('.trail'), tctx = tr.getContext('2d'), pts = Array.from({ length: 26 }, () => ({ x: tx, y: ty }));
+  const trSize = () => { tr.width = innerWidth * dpr; tr.height = innerHeight * dpr; tctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  trSize(); addEventListener('resize', trSize);
 
   /* ---------------- Main loop ---------------- */
   const loop = () => {
-    // cursor
+    T += .008;
+    // cursor + swirl trail
     cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = `translate(${cx}px, ${cy}px)`;
+    pts[0].x += (tx - pts[0].x) * .5; pts[0].y += (ty - pts[0].y) * .5;
+    for (let i = 1; i < pts.length; i++) {
+      const p = pts[i], q = pts[i - 1];
+      p.x += (q.x - p.x) * .45 + Math.sin(T * 30 + i * .5) * i * .08; p.y += (q.y - p.y) * .45 + Math.cos(T * 30 + i * .5) * i * .08;
+    }
+    tctx.clearRect(0, 0, innerWidth, innerHeight);
+    tctx.lineCap = 'round';
+    for (let i = 1; i < pts.length; i++) {
+      tctx.beginPath(); tctx.moveTo(pts[i - 1].x, pts[i - 1].y); tctx.lineTo(pts[i].x, pts[i].y);
+      tctx.strokeStyle = `rgba(252,25,32,${(1 - i / pts.length) * .8})`; tctx.lineWidth = (1 - i / pts.length) * 7; tctx.stroke();
+    }
     // marquee with scroll velocity
     mqVel *= .9; mqX -= 1.2 + Math.abs(mqVel); const half = marquee.scrollWidth / 2; if (-mqX > half) mqX += half;
     marquee.style.transform = `translateX(${mqX}px) skewX(${Math.max(-12, Math.min(12, -mqVel))}deg)`;
-    // particles
+    drawRibbons();
+    // flow field
     if (scrollY < innerHeight * 1.2) {
-      ctx.clearRect(0, 0, W, H);
-      const g = ctx.createRadialGradient(W * .7, H * .5, 0, W * .7, H * .5, Math.max(W, H) * .7);
-      g.addColorStop(0, 'rgba(252,25,32,.14)'); g.addColorStop(1, 'rgba(10,10,10,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(243,237,224,.06)'; ctx.lineWidth = 1;
-      lines.forEach(l => { l.x -= l.s / W; if (l.x < -.3) { l.x = 1.1; l.y = Math.random(); } ctx.beginPath(); ctx.moveTo(l.x * W, l.y * H); ctx.lineTo(l.x * W + l.w, l.y * H); ctx.stroke(); });
-      parts.forEach((p, i) => {
-        p.life += .02;
-        const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
-        if (d2 < 14000) { const f = (14000 - d2) / 14000; p.vx += dx * f * .004; p.vy += dy * f * .004; }
-        p.vx *= .98; p.vy = p.vy * .98 - .006;
-        p.x += p.vx + Math.sin(p.life) * .2; p.y += p.vy;
-        if (p.y < -10 || p.x < -10 || p.x > W + 10) parts[i] = mk(false);
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7);
-        ctx.fillStyle = p.red ? `rgba(252,25,32,${p.a})` : `rgba(243,237,224,${p.a * .6})`;
-        ctx.fill();
-      });
+      ctx.fillStyle = 'rgba(10,10,10,.06)'; ctx.fillRect(0, 0, W, H);
+      ctx.lineWidth = 1.1;
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i], [vx, vy] = field(p.x, p.y), sp = 1.6;
+        const nx = p.x + vx * sp, ny = p.y + vy * sp;
+        ctx.strokeStyle = p.red ? 'rgba(252,25,32,.55)' : 'rgba(243,237,224,.22)';
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny); ctx.stroke();
+        p.x = nx; p.y = ny; p.age++;
+        if (p.age > 260 || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20) parts[i] = Object.assign(mk(), { age: 0 });
+      }
     }
     requestAnimationFrame(loop);
   };

@@ -425,3 +425,141 @@ section { position: relative; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* =====================================================================
+   SWIRL THEME — real logo, vortex loader, flow-field hero, swirl
+   ribbons, conic borders, liquid hovers, ring countdown
+   ===================================================================== */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes spinAng { to { --ang: 360deg; } }
+.defs { position: absolute; }
+
+/* Logo */
+.nav__logo-img { height: 46px; width: auto; transition: transform .8s var(--ease); }
+.nav__logo:hover .nav__logo-img { transform: rotate(-4deg) scale(1.05); }
+.nav.is-scrolled .nav__logo-img { height: 38px; }
+
+/* Vortex loader */
+.loader { transition: clip-path 1.3s var(--ease-io); clip-path: circle(150% at 50% 50%); }
+body.loaded .loader { clip-path: circle(0% at 50% 50%); }
+.loader__vortex { position: relative; width: 100%; aspect-ratio: 16/9; display: grid; place-items: center; }
+.loader__canvas { position: absolute; inset: -30%; width: 160%; height: 160%; }
+.loader__logo { position: relative; width: 62%; animation: logoIn 1.6s var(--ease) .3s both; filter: drop-shadow(0 10px 40px rgba(252,25,32,.35)); }
+@keyframes logoIn {
+  0% { transform: scale(0) rotate(-540deg); opacity: 0; filter: blur(12px); }
+  70% { opacity: 1; filter: blur(0); }
+  100% { transform: none; opacity: 1; }
+}
+
+/* Cursor trail */
+.trail { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 199; pointer-events: none; }
+@media (hover: none) { .trail { display: none; } }
+
+/* Hero orb with the giveaway video */
+.hero__orb { position: absolute; z-index: 1; right: 4vw; top: 50%; width: min(42vw, 620px); aspect-ratio: 1; transform: translateY(-50%); }
+.hero__orb .hero__media {
+  position: absolute; inset: 7%; width: auto; aspect-ratio: auto; transform: none; overflow: hidden;
+  border-radius: 42% 58% 63% 37% / 45% 38% 62% 55%;
+  clip-path: circle(0% at 50% 50%); transition: clip-path 1.8s var(--ease-io) .6s;
+  animation: blob 14s ease-in-out infinite, spinSlow 40s linear infinite;
+  box-shadow: 0 0 80px rgba(252,25,32,.35);
+}
+body.loaded .hero__orb .hero__media { clip-path: circle(75% at 50% 50%); }
+.hero__orb .hero__media::after { background: radial-gradient(circle at 30% 30%, transparent 40%, rgba(10,10,10,.55)); }
+.hero__media video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); animation: spinSlow 40s linear infinite reverse; }
+@keyframes blob {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 45% 38% 62% 55%; }
+  25% { border-radius: 63% 37% 41% 59% / 56% 62% 38% 44%; }
+  50% { border-radius: 37% 63% 55% 45% / 38% 47% 53% 62%; }
+  75% { border-radius: 55% 45% 36% 64% / 62% 41% 59% 38%; }
+}
+@keyframes spinSlow { to { transform: rotate(360deg) scale(1); } }
+.hero__media video { animation-name: spinBack; }
+@keyframes spinBack { from { transform: rotate(0) scale(1.25); } to { transform: rotate(-360deg) scale(1.25); } }
+.orb__rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.orb__rings circle { fill: none; transform-origin: 200px 200px; }
+.orb__rings .r1 { stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 2 10; animation: spin 30s linear infinite; }
+.orb__rings .r2 { stroke: rgba(243,237,224,.35); stroke-width: 1; stroke-dasharray: 120 40 10 40; animation: spin 18s linear infinite reverse; }
+.orb__rings .r3 { stroke: var(--red); stroke-width: 3; stroke-dasharray: 60 1000; stroke-linecap: round; animation: spin 4s var(--ease-io) infinite; }
+.badge { right: calc(4vw + min(42vw, 620px) - 130px); bottom: 12%; }
+
+/* Swirling hero letters */
+.hero__title .word { transform: none !important; transition: none; }
+.hero__title .sl { display: inline-block; opacity: 0;
+  transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(.2);
+  transition: transform 1.6s var(--ease), opacity .8s var(--ease); transition-delay: var(--dl); }
+body.loaded .hero__title .sl { transform: none; opacity: 1; }
+.hero__title .line { overflow: visible; }
+
+/* Headings spin in letter by letter */
+.split .ch { transform: translateY(40%) rotate(-200deg) scale(.2); transform-origin: 50% 80%; }
+.split .wd { overflow: visible; }
+
+/* Swirl ribbons that draw on scroll */
+.ribbon { position: relative; height: clamp(120px, 16vw, 260px); margin: -40px 0; pointer-events: none; z-index: 2; }
+.ribbon svg { width: 100%; height: 100%; overflow: visible; }
+.rb { fill: none; stroke-linecap: round; }
+.rb1 { stroke: var(--red); stroke-width: 4; filter: drop-shadow(0 0 10px rgba(252,25,32,.6)); }
+.rb2 { stroke: var(--cream); stroke-width: 1.5; opacity: .5; }
+.rb3 { stroke: var(--tan); stroke-width: 1; opacity: .45; stroke-dasharray: 4 8; }
+
+/* Spinning conic glow on buttons */
+.btn--red, .btn--cream, .btn--ghost { border: 2px solid transparent; animation: spinAng 3s linear infinite; }
+.btn--red { background: linear-gradient(var(--red), var(--red)) padding-box, conic-gradient(from var(--ang), #fff, var(--red) 25%, #ffb3b5 50%, var(--red) 75%, #fff) border-box; }
+.btn--cream { background: linear-gradient(var(--cream), var(--cream)) padding-box, conic-gradient(from var(--ang), var(--red), var(--cream) 30%, var(--tan) 60%, var(--red)) border-box; }
+.btn--ghost { box-shadow: none; background: linear-gradient(var(--ink), var(--ink)) padding-box, conic-gradient(from var(--ang), var(--red), var(--cream) 30%, transparent 55%, var(--red)) border-box; }
+.join .btn--red, .brand--end .btn--red { background: linear-gradient(var(--ink), var(--ink)) padding-box, conic-gradient(from var(--ang), #fff, var(--ink) 30%, #fff 60%, var(--ink)) border-box; }
+
+/* Swirling conic border on cards */
+.prize::after, .card__media::after, .cat::before, .video::before {
+  content: ""; position: absolute; inset: 0; z-index: 4; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0 55%, var(--red) 75%, var(--cream) 88%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: spinAng 2.2s linear infinite; opacity: 0; transition: opacity .5s;
+}
+.prize:hover::after, .card:hover .card__media::after, .cat:hover::before, .video:hover::before { opacity: 1; }
+
+/* Liquid swirl on hover */
+.liquid { filter: url(#liquid) !important; }
+
+/* Rotating swirl glow behind the giveaway */
+.giveaway__bg i { position: absolute; left: 50%; top: 45%; width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax;
+  background: conic-gradient(from 0deg, transparent, rgba(252,25,32,.22), transparent 30%, rgba(194,161,105,.12), transparent 60%, rgba(252,25,32,.18), transparent);
+  filter: blur(60px); animation: spin 26s linear infinite; }
+
+/* Ring dial countdown */
+.countdown { gap: clamp(16px, 3vw, 40px); }
+.dial { position: relative; width: clamp(120px, 15vw, 210px); aspect-ratio: 1; display: grid; place-items: center; }
+.dial svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.dial .track { fill: none; stroke: rgba(243,237,224,.08); stroke-width: 6; }
+.dial .prog { fill: none; stroke: url(#dialGrad); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset .9s var(--ease); filter: drop-shadow(0 0 8px rgba(252,25,32,.7)); }
+.dial .orbit { fill: none; stroke: rgba(243,237,224,.25); stroke-width: 1; stroke-dasharray: 1 7; transform-origin: 50px 50px; animation: spin 20s linear infinite; }
+.dial .orbit.fast { stroke: var(--red); stroke-dasharray: 14 300; stroke-width: 2; animation-duration: 2.5s; }
+.dial__num { position: relative; font: 900 clamp(54px, 7vw, 104px)/1 var(--head); }
+.dial__num.swap { animation: numSwirl .7s var(--ease); }
+@keyframes numSwirl { 0% { transform: rotate(-120deg) scale(.3); opacity: 0; filter: blur(6px); } 100% { transform: none; opacity: 1; filter: none; } }
+.cd label { margin-top: 14px; }
+.cd__sep { display: none; }
+
+/* Product cards spiral in */
+.card.reveal-up { transform: translateY(60px) rotate(-8deg) scale(.9); transform-origin: 0% 100%; }
+.card.reveal-up.in { transform: none; }
+
+@media (max-width: 1100px) {
+  .hero__orb { width: 50vw; right: -6vw; opacity: .6; }
+}
+@media (max-width: 820px) {
+  .hero__orb { width: 92vw; right: -38vw; top: 42%; opacity: .45; }
+  .nav__logo-img { height: 38px; }
+}
+@media (max-width: 520px) {
+  .countdown { justify-items: center; }
+  .dial { width: 38vw; }
+}
+
+/* Their logo is black, so it sits on a white plate (like on their own site) with a swirling edge */
+.nav__logo { position: relative; padding: 6px 14px; border-radius: 12px; border: 2px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, conic-gradient(from var(--ang), var(--red), #fff 30%, var(--red) 60%, #fff) border-box;
+  animation: spinAng 4s linear infinite; box-shadow: 0 6px 30px rgba(252,25,32,.25); }
+.loader__logo { background: #fff; padding: 4% 6%; border-radius: 18px; box-shadow: 0 0 0 3px var(--red), 0 20px 60px rgba(252,25,32,.45); }
