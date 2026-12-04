@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CboysTV — Life Wide Open (Redesign Concept)</title>
+  <meta name="description" content="An unofficial redesign concept for the CboysTV / LWO Gear store." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;0,900;1,900&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+
+  <!-- Preloader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__word"><span>C</span><span>B</span><span>O</span><span>Y</span><span>S</span><span class="red">T</span><span class="red">V</span></div>
+      <div class="loader__bar"><i></i></div>
+      <div class="loader__count mono">000</div>
+    </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <!-- Promo bar -->
+  <div class="promo">
+    <div class="promo__track mono">
+      <span>🎄 Christmas Gift Weekend</span><span>★ 350+ random winners</span><span>Free shipping over $100</span><span>Every order = an entry</span>
+      <span>🎄 Christmas Gift Weekend</span><span>★ 350+ random winners</span><span>Free shipping over $100</span><span>Every order = an entry</span>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <header class="nav">
+    <a href="#top" class="nav__logo" aria-label="CboysTV home">
+      <span class="logo-mark">⚡</span><b>CBOYS</b><b class="red">TV</b>
+    </a>
+    <nav class="nav__links">
+      <a href="#shop" data-hover>Shop</a>
+      <a href="#giveaway" data-hover>Giveaway</a>
+      <a href="#brands" data-hover>Brands</a>
+      <a href="#watch" data-hover>Watch</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" aria-label="Search" data-hover>
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <button class="cart-btn" aria-label="Open cart" data-hover>
+        <svg viewBox="0 0 24 24"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count">0</span>
+      </button>
+      <button class="burger" aria-label="Menu"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <canvas class="hero__canvas"></canvas>
+      <div class="hero__media">
+        <img src="https://cboystv.com/cdn/shop/files/Vintage-Hunting-Camo-Hoodie-Back.jpg?width=1500" alt="Deadwood Steeze Camo Hoodie" />
+      </div>
+      <div class="hero__content">
+        <p class="eyebrow mono reveal-up"><span class="dot"></span> Drop 12 · Winter '26 · Live now</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="word">LIFE</span></span>
+          <span class="line"><span class="word outline">WIDE</span></span>
+          <span class="line"><span class="word red">OPEN.</span></span>
+        </h1>
+        <p class="hero__sub reveal-up">Gear built for full-send weekends, mud on the tires and zero regrets. Every order enters you in the biggest giveaway of the year.</p>
+        <div class="hero__ctas reveal-up">
+          <a href="#shop" class="btn btn--red magnetic" data-hover><span>Shop the drop</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#giveaway" class="btn btn--ghost magnetic" data-hover><span>Enter giveaway</span></a>
+        </div>
+      </div>
+
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <text><textPath href="#circ">350+ WINNERS • CHRISTMAS GIFT WEEKEND • LWO •</textPath></text>
+        </svg>
+        <span>🎁</span>
+      </div>
+
+      <div class="hero__scroll mono"><i></i>Scroll</div>
+      <div class="hero__stats mono">
+        <div><b data-count="12">0</b> new drops this season</div>
+        <div><b data-count="350">0</b>+ winners this weekend</div>
+        <div><b data-count="100">0</b>% full send</div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>FULL SEND</span><em>✦</em><span class="o">LWO GEAR</span><em>✦</em><span>RECKLESS GOLF</span><em>✦</em><span class="o">HUNT SZN</span><em>✦</em>
+        <span>FULL SEND</span><em>✦</em><span class="o">LWO GEAR</span><em>✦</em><span>RECKLESS GOLF</span><em>✦</em><span class="o">HUNT SZN</span><em>✦</em>
+      </div>
+    </div>
+
+    <!-- GIVEAWAY -->
+    <section class="giveaway" id="giveaway">
+      <div class="giveaway__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow mono reveal-up">// Ends Sunday midnight</p>
+          <h2 class="split">CHRISTMAS GIFT WEEKEND</h2>
+        </div>
+
+        <div class="countdown" aria-live="polite">
+          <div class="cd"><div class="cd__digits" data-unit="d"></div><label class="mono">Days</label></div>
+          <div class="cd__sep">:</div>
+          <div class="cd"><div class="cd__digits" data-unit="h"></div><label class="mono">Hours</label></div>
+          <div class="cd__sep">:</div>
+          <div class="cd"><div class="cd__digits" data-unit="m"></div><label class="mono">Minutes</label></div>
+          <div class="cd__sep">:</div>
+          <div class="cd"><div class="cd__digits" data-unit="s"></div><label class="mono">Seconds</label></div>
+        </div>
+
+        <div class="prizes">
+          <article class="prize tilt reveal-up" data-hover>
+            <span class="prize__tag mono">Grand prize</span>
+            <h3>The Big One</h3>
+            <p>Revealed live on the channel. Keys handed over on camera.</p>
+            <span class="prize__num">01</span>
+          </article>
+          <article class="prize tilt reveal-up" data-hover>
+            <span class="prize__tag mono">49 winners</span>
+            <h3>Cash Drops</h3>
+            <p>Straight to your account, announced live.</p>
+            <span class="prize__num">49</span>
+          </article>
+          <article class="prize tilt reveal-up" data-hover>
+            <span class="prize__tag mono">300 winners</span>
+            <h3>Mystery Gear Boxes</h3>
+            <p>Hoodie, tee, hat and key tag. Every box is different.</p>
+            <span class="prize__num">300</span>
+          </article>
+        </div>
+
+        <div class="entries reveal-up">
+          <div class="entries__row mono"><span>Your entries</span><span><b class="entries__n">0</b> / 100x multiplier</span></div>
+          <div class="entries__bar"><i></i></div>
+          <p class="mono small">$1 spent = 10 entries. Hoodies count 2x this weekend.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTIONS -->
+    <section class="collections" id="shop">
+      <div class="container">
+        <div class="section-head row">
+          <h2 class="split">SHOP BY CATEGORY</h2>
+          <a href="#products" class="link-arrow mono" data-hover>View all →</a>
+        </div>
+        <div class="cats">
+          <a class="cat reveal-up" href="#products" data-filter="tee" data-hover>
+            <img src="https://cboystv.com/cdn/shop/files/AUGUSTDROP-JPEGMAFIA-02.jpg?width=1000" alt="" loading="lazy" />
+            <div class="cat__label"><span class="mono">01</span><h3>T-Shirts</h3></div>
+          </a>
+          <a class="cat reveal-up" href="#products" data-filter="hoodie" data-hover>
+            <img src="https://cboystv.com/cdn/shop/files/Fowl-Behavior-Hoodie-Back.jpg?width=1000" alt="" loading="lazy" />
+            <div class="cat__label"><span class="mono">02</span><h3>Hoodies</h3></div>
+          </a>
+          <a class="cat reveal-up" href="#products" data-filter="hat" data-hover>
+            <img src="https://cboystv.com/cdn/shop/files/Black-with-white-embroidery-1_db8d0df7-b896-4356-831f-5c9cea480322.jpg?width=1000" alt="" loading="lazy" />
+            <div class="cat__label"><span class="mono">03</span><h3>Hats</h3></div>
+          </a>
+          <a class="cat reveal-up" href="#products" data-filter="gear" data-hover>
+            <img src="https://cboystv.com/cdn/shop/files/Red-Black-Flip-Neck-Gaiter-Web-Image-1.jpg?width=1000" alt="" loading="lazy" />
+            <div class="cat__label"><span class="mono">04</span><h3>Accessories</h3></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products" id="products">
+      <div class="container">
+        <div class="section-head row">
+          <h2 class="split">NEW &amp; HOT</h2>
+          <div class="filters mono" role="tablist">
+            <button class="chip is-active" data-filter="all">All</button>
+            <button class="chip" data-filter="hoodie">Hoodies</button>
+            <button class="chip" data-filter="tee">Tees</button>
+            <button class="chip" data-filter="hat">Hats</button>
+            <button class="chip" data-filter="gear">Gear</button>
+            <span class="chip__pill" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- BRANDS (horizontal scroll) -->
+    <section class="brands" id="brands">
+      <div class="brands__sticky">
+        <div class="brands__head container">
+          <p class="eyebrow mono">// The family</p>
+          <h2>THREE BRANDS. ONE SEND.</h2>
+        </div>
+        <div class="brands__track">
+          <article class="brand brand--lwo">
+            <img src="https://cboystv.com/cdn/shop/files/Special-Steeze-Vintage-Camo-Lifestyle-Pic-2.jpg?width=1400" alt="" loading="lazy" />
+            <div class="brand__body">
+              <span class="mono">01 / LWO GEAR</span>
+              <h3>Life<br/>Wide Open</h3>
+              <p>Moto goggles, mono suits and heavyweight tees for people who ride first and ask later.</p>
+              <a href="#products" class="btn btn--red small" data-hover><span>Shop LWO</span></a>
+            </div>
+          </article>
+          <article class="brand brand--rg">
+            <img src="https://cboystv.com/cdn/shop/files/His-_-Hers-All-this-and-_75_000.png?width=1400" alt="" loading="lazy" />
+            <div class="brand__body">
+              <span class="mono">02 / RECKLESS GOLF</span>
+              <h3>Reckless<br/>Golf Co.</h3>
+              <p>Polos, shotgun tools and 50-packs of tees. Golf for people who don't care about par.</p>
+              <a href="#products" class="btn btn--cream small" data-hover><span>Shop Reckless</span></a>
+            </div>
+          </article>
+          <article class="brand brand--hunt">
+            <img src="https://cboystv.com/cdn/shop/files/DuckCamoBack-384533.jpg?width=1400" alt="" loading="lazy" />
+            <div class="brand__body">
+              <span class="mono">03 / HUNT SZN</span>
+              <h3>Hunt<br/>Season</h3>
+              <p>Duck camo, blaze orange and Deadwood Steeze. Dressed for the blind and the bar.</p>
+              <a href="#products" class="btn btn--red small" data-hover><span>Shop Hunt</span></a>
+            </div>
+          </article>
+          <article class="brand brand--end">
+            <div class="brand__body center">
+              <h3 class="huge">FULL<br/><span class="red">SEND.</span></h3>
+              <a href="#products" class="btn btn--red magnetic" data-hover><span>Shop everything</span></a>
+            </div>
+          </article>
+        </div>
+        <div class="brands__progress"><i></i></div>
+      </div>
+    </section>
+
+    <!-- WATCH -->
+    <section class="watch" id="watch">
+      <div class="container">
+        <div class="section-head row">
+          <h2 class="split">LATEST FROM THE CHANNEL</h2>
+          <a href="https://www.youtube.com/@CboysTV" target="_blank" rel="noopener" class="link-arrow mono" data-hover>YouTube →</a>
+        </div>
+        <div class="videos">
+          <a class="video video--big reveal-up" href="https://www.youtube.com/@CboysTV" target="_blank" rel="noopener" data-hover>
+            <div class="video__thumb" style="--hue: 0"><img src="https://cboystv.com/cdn/shop/files/New-Hats-Banner.jpg?width=1600" alt="" loading="lazy" /></div>
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <div class="video__meta"><span class="mono">New episode</span><h3>Latest Episode — Your Video Title Here</h3></div>
+          </a>
+          <a class="video reveal-up" href="https://www.youtube.com/@CboysTV" target="_blank" rel="noopener" data-hover>
+            <div class="video__thumb"><img src="https://cboystv.com/cdn/shop/files/New-Graphic-Tees.jpg?width=900" alt="" loading="lazy" /></div>
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <div class="video__meta"><span class="mono">Video</span><h3>Recent Upload</h3></div>
+          </a>
+          <a class="video reveal-up" href="https://www.youtube.com/@CboysTV" target="_blank" rel="noopener" data-hover>
+            <div class="video__thumb"><img src="https://cboystv.com/cdn/shop/files/Fowl-Behavior-Hoodie-Back.jpg?width=900" alt="" loading="lazy" /></div>
+            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <div class="video__meta"><span class="mono">Video</span><h3>Recent Upload</h3></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="join">
+      <div class="container join__inner">
+        <h2 class="split">GET THE DROP<br/>BEFORE IT DROPS.</h2>
+        <form class="join__form" onsubmit="event.preventDefault(); this.classList.add('done');">
+          <input type="email" placeholder="you@fullsend.com" aria-label="Email address" required />
+          <button class="btn btn--red" data-hover><span>Count me in</span></button>
+          <p class="join__ok mono">✓ You're on the list. +50 bonus entries.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__big" aria-hidden="true">CBOYSTV</div>
+    <div class="container footer__grid">
+      <div><h4 class="mono">Shop</h4><a href="#products">Tees</a><a href="#products">Hoodies</a><a href="#products">Hats</a><a href="#products">Accessories</a></div>
+      <div><h4 class="mono">Brands</h4><a href="#brands">LWO Gear</a><a href="#brands">Reckless Golf</a><a href="#brands">Hunt SZN</a></div>
+      <div><h4 class="mono">Help</h4><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Giveaway rules</a></div>
+      <div><h4 class="mono">Follow</h4><a href="https://www.youtube.com/@CboysTV" target="_blank" rel="noopener">YouTube</a><a href="#">Instagram</a><a href="#">TikTok</a></div>
+    </div>
+    <p class="footer__note mono container">Unofficial redesign concept. Product names and photos belong to CboysTV and are shown only to illustrate the design.</p>
+  </footer>
+
+  <!-- Cart drawer -->
+  <aside class="cart" aria-label="Cart">
+    <div class="cart__scrim"></div>
+    <div class="cart__panel">
+      <div class="cart__head"><h3>YOUR CART</h3><button class="cart__close" aria-label="Close cart">✕</button></div>
+      <div class="cart__ship mono"><span class="cart__ship-text">Add $100.00 for free shipping</span><div class="cart__ship-bar"><i></i></div></div>
+      <ul class="cart__items"></ul>
+      <div class="cart__empty mono">Your cart is empty.<br/>Go get some gear.</div>
+      <div class="cart__foot">
+        <div class="cart__row"><span>Subtotal</span><b class="cart__total">$0.00</b></div>
+        <div class="cart__row mono small"><span>Giveaway entries</span><b class="cart__entries">0</b></div>
+        <button class="btn btn--red full" data-hover><span>Checkout</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast mono" role="status"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
