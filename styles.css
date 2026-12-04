@@ -563,3 +563,48 @@ body.loaded .hero__title .sl { transform: none; opacity: 1; }
   background: linear-gradient(#fff, #fff) padding-box, conic-gradient(from var(--ang), var(--red), #fff 30%, var(--red) 60%, #fff) border-box;
   animation: spinAng 4s linear infinite; box-shadow: 0 6px 30px rgba(252,25,32,.25); }
 .loader__logo { background: #fff; padding: 4% 6%; border-radius: 18px; box-shadow: 0 0 0 3px var(--red), 0 20px 60px rgba(252,25,32,.45); }
+
+/* =====================================================================
+   CALM PASS — same swirl look, much less movement
+   ===================================================================== */
+.cursor, .trail { display: none; }
+.grain { animation: none; opacity: .04; }
+.promo__track { animation-duration: 60s; }
+
+/* Logo plate and buttons: still edge, it only turns slowly on hover */
+.nav__logo, .btn--red, .btn--cream, .btn--ghost { animation: none; }
+.nav__logo:hover, .btn:hover { animation: spinAng 6s linear infinite; }
+.nav__logo:hover .nav__logo-img { transform: none; }
+.magnetic { transform: none !important; }
+
+/* Hero orb: no spinning, slow gentle morph */
+.hero__orb .hero__media { animation: blob 30s ease-in-out infinite; box-shadow: 0 0 50px rgba(252,25,32,.2); }
+.hero__media video { animation: none; transform: scale(1.1); }
+.orb__rings .r1 { animation-duration: 120s; }
+.orb__rings .r2 { animation-duration: 90s; }
+.orb__rings .r3 { display: none; }
+.badge svg { animation-duration: 40s; }
+
+/* Text comes in with a short fade and slight rise instead of flying and spinning */
+.hero__title .sl { transform: translateY(30px); transition: transform 1.2s var(--ease), opacity 1.2s var(--ease); }
+.split .ch { transform: translateY(30%); }
+
+/* Cards: plain fade up, spinning edge only on hover and slower */
+.card.reveal-up { transform: translateY(30px); }
+.prize::after, .card__media::after, .cat::before, .video::before { animation-duration: 6s; }
+.prize:hover { transform: translateY(-4px) !important; }
+
+/* Ribbons: softer glow */
+.rb1 { stroke-width: 2.5; filter: none; opacity: .8; }
+
+/* Countdown: no orbiting dashes, numbers just fade */
+.dial .orbit.fast { display: none; }
+.dial .orbit { animation-duration: 90s; }
+.dial__num.swap { animation: numFade .5s ease; }
+@keyframes numFade { from { opacity: .3; } to { opacity: 1; } }
+
+/* Background glow turns very slowly; pulsing/blinking toned down */
+.giveaway__bg i { animation-duration: 120s; }
+.play::before, .dot { animation: none; }
+.entries__bar i { animation: none; }
+.hero__scroll i::after { animation-duration: 3s; }

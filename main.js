@@ -41,7 +41,7 @@
   const bar = $('.loader__bar i'), cnt = $('.loader__count');
   let pct = 0, loaderOn = true;
   const tick = () => {
-    pct = Math.min(100, pct + Math.random() * 5 + 2.5);
+    pct = Math.min(100, pct + Math.random() * 8 + 5);
     bar.style.width = pct + '%';
     cnt.textContent = String(Math.floor(pct)).padStart(3, '0');
     if (pct < 100) setTimeout(tick, reduced ? 0 : 70);
@@ -170,7 +170,7 @@
     $$('.hero__title .word').forEach(w => {
       w.innerHTML = [...w.textContent].map(ch => {
         const a = Math.random() * Math.PI * 2, d = 200 + Math.random() * 300;
-        return `<span class="sl" style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;--r:${(Math.random() < .5 ? -1 : 1) * (360 + Math.random() * 360)}deg;--dl:${.35 + n++ * .06}s">${ch}</span>`;
+        return `<span class="sl" style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;--r:${(Math.random() < .5 ? -1 : 1) * (360 + Math.random() * 360)}deg;--dl:${.3 + n++ * .03}s">${ch}</span>`;
       }).join('');
     });
   }
@@ -204,7 +204,7 @@
     let t0 = 0, active = null;
     const run = t => {
       const k = Math.min(1, (t - t0) / 1100);
-      disp.setAttribute('scale', (1 - k) * (1 - k) * 70);
+      disp.setAttribute('scale', (1 - k) * (1 - k) * 16);
       turb.setAttribute('baseFrequency', `${.012 + Math.sin(t / 300) * .004} ${.018 + Math.cos(t / 260) * .004}`);
       if (k < 1) requestAnimationFrame(run); else if (active) active.classList.remove('liquid');
     };
@@ -304,8 +304,8 @@
     mqVel += (y - lastY) * .08;
     lastY = y;
     if (!reduced) {
-      heroMedia.style.translate = `0 ${y * .25}px`;
-      heroTitle.style.translate = `0 ${y * .12}px`;
+      heroMedia.style.translate = `0 ${y * .1}px`;
+      heroTitle.style.translate = `0 ${y * .05}px`;
     }
     // horizontal brands
     const r = brands.getBoundingClientRect(), total = brands.offsetHeight - innerHeight;
@@ -325,7 +325,7 @@
   const resize = () => {
     W = cv.offsetWidth; H = cv.offsetHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, W, H);
-    parts = Array.from({ length: Math.min(1600, Math.round(W * H / 700)) }, mk);
+    parts = Array.from({ length: Math.min(500, Math.round(W * H / 2400)) }, mk);
   };
   resize(); addEventListener('resize', resize);
   let mx = -9999, my = -9999, mStr = 0;
@@ -339,8 +339,8 @@
       const dx = x - cx, dy = y - cy, d = Math.sqrt(dx * dx + dy * dy) + 1, f = str * Math.exp(-d / rad);
       vx += (-dy / d) * f * 2.2 - (dx / d) * f * .35; vy += (dx / d) * f * 2.2 - (dy / d) * f * .35;
     };
-    vort(W * (innerWidth > 820 ? .74 : .8), H * .5, 1.6, Math.min(W, H) * .35);
-    if (mStr) vort(mx, my, -2.4 * mStr, 120);
+    vort(W * (innerWidth > 820 ? .74 : .8), H * .5, 1.1, Math.min(W, H) * .35);
+    if (mStr) vort(mx, my, -.6 * mStr, 90);
     return [vx, vy];
   };
 
@@ -351,7 +351,7 @@
 
   /* ---------------- Main loop ---------------- */
   const loop = () => {
-    T += .008;
+    T += .003;
     // cursor + swirl trail
     cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = `translate(${cx}px, ${cy}px)`;
     pts[0].x += (tx - pts[0].x) * .5; pts[0].y += (ty - pts[0].y) * .5;
@@ -366,17 +366,17 @@
       tctx.strokeStyle = `rgba(252,25,32,${(1 - i / pts.length) * .8})`; tctx.lineWidth = (1 - i / pts.length) * 7; tctx.stroke();
     }
     // marquee with scroll velocity
-    mqVel *= .9; mqX -= 1.2 + Math.abs(mqVel); const half = marquee.scrollWidth / 2; if (-mqX > half) mqX += half;
-    marquee.style.transform = `translateX(${mqX}px) skewX(${Math.max(-12, Math.min(12, -mqVel))}deg)`;
+    mqVel = 0; mqX -= .5; const half = marquee.scrollWidth / 2; if (-mqX > half) mqX += half;
+    marquee.style.transform = `translateX(${mqX}px) `;
     drawRibbons();
     // flow field
     if (scrollY < innerHeight * 1.2) {
-      ctx.fillStyle = 'rgba(10,10,10,.06)'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(10,10,10,.035)'; ctx.fillRect(0, 0, W, H);
       ctx.lineWidth = 1.1;
       for (let i = 0; i < parts.length; i++) {
-        const p = parts[i], [vx, vy] = field(p.x, p.y), sp = 1.6;
+        const p = parts[i], [vx, vy] = field(p.x, p.y), sp = .7;
         const nx = p.x + vx * sp, ny = p.y + vy * sp;
-        ctx.strokeStyle = p.red ? 'rgba(252,25,32,.55)' : 'rgba(243,237,224,.22)';
+        ctx.strokeStyle = p.red ? 'rgba(252,25,32,.3)' : 'rgba(243,237,224,.12)';
         ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny); ctx.stroke();
         p.x = nx; p.y = ny; p.age++;
         if (p.age > 260 || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20) parts[i] = Object.assign(mk(), { age: 0 });
