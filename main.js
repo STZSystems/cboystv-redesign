@@ -386,6 +386,100 @@
   };
   requestAnimationFrame(loop);
 
+  /* ---------------- Hero showreel: two store clips, slow crossfade ---------------- */
+  {
+    const reels = $$('.hero__media .reel');
+    let cur = 0;
+    reels.forEach((v, i) => v.addEventListener('ended', () => {
+      const next = reels[(i + 1) % reels.length];
+      next.currentTime = 0; next.play().catch(() => {});
+      reels.forEach(r => r.classList.toggle('is-on', r === next));
+      cur = (i + 1) % reels.length;
+    }));
+    if (reels.length === 1) reels[0].loop = true;
+  }
+
+  /* ---------------- Shorts rail (real CboysTV Shorts) ---------------- */
+  const shorts = [
+    ['lpB9vxvD1t4', '6 foot tall pit bike vs mud!', 5250420, 'Nov 23'],
+    ['7l13FM44Hds', 'A 600HP Barbie Car', 831069, 'Nov 25'],
+    ['B3wpz-kKaK8', 'Miata Skate Park!', 324636, 'Nov 18'],
+    ['3yVDbOmNSOk', 'Almost that time of the year again', 118438, 'Nov 17'],
+    ['SQDxx7ejVsk', '50 Foot Golf Cart jump!', 107824, 'Nov 21'],
+    ['wOtsKvXtpcM', 'From replica to tribute', 86107, 'Nov 29'],
+    ['5oW6a9283zE', 'Always torq your lug nuts', 68985, 'Nov 27'],
+    ['fX9diuAYj2Y', 'Crotch Rocket', 53379, 'Dec 2'],
+  ];
+  const fmtViews = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n);
+  $('.shorts__track').innerHTML = shorts.map(([id, t, v, d]) => `
+    <button class="short" data-yt="${id}" data-short data-hover>
+      <img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="" loading="lazy" />
+      <span class="short__badge">Short</span>
+      <div class="short__info"><span class="mono">${fmtViews(v)} views · ${d}</span><h3>${t}</h3></div>
+    </button>`).join('');
+  $$('.shorts__nav .round').forEach(b => b.addEventListener('click', () => {
+    const rail = $('.shorts'), step = $('.short').offsetWidth + 16;
+    rail.scrollBy({ left: +b.dataset.dir * step * 2, behavior: 'smooth' });
+  }));
+
+  /* ---------------- Cinema banner: bars open, timecode runs, clip plays only on screen ---------------- */
+  {
+    const cin = $('.cinema'), bg = $('.cinema__bg'), tc = $('.cinema .tc');
+    let f = 0, on = false;
+    new IntersectionObserver(([e]) => {
+      on = e.isIntersecting;
+      if (on) { cin.classList.add('in-view'); bg.play().catch(() => {}); } else bg.pause();
+    }, { threshold: .25 }).observe($('.cinema__stage'));
+    setInterval(() => {
+      if (!on) return;
+      f += 1;
+      const fr = f % 24, s = Math.floor(f / 24), p = n => String(n).padStart(2, '0');
+      tc.textContent = `00:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}:${p(fr)}`;
+    }, 1000 / 24);
+  }
+
+  /* ---------------- Pop-up YouTube player that grows out of the clicked card ---------------- */
+  {
+    const pl = $('.player'), frame = $('.player__frame'), slot = $('.player__slot');
+    let from = null;
+    const target = vertical => {
+      const vw = innerWidth, vh = innerHeight;
+      if (vertical) { const w = Math.min(vw * .88, Math.min(vh * .82, 760) * 9 / 16), h = w * 16 / 9; return { left: (vw - w) / 2, top: (vh - h) / 2 + 20, width: w, height: h }; }
+      const w = Math.min(vw * .9, 1280), h = w * 9 / 16, hh = Math.min(h, vh * .8), ww = hh * 16 / 9;
+      return { left: (vw - ww) / 2, top: (vh - hh) / 2 + 20, width: ww, height: hh };
+    };
+    const place = r => Object.assign(frame.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    const open = (id, el, vertical) => {
+      const r = el.getBoundingClientRect(); from = { left: r.left, top: r.top, width: r.width, height: r.height };
+      const to = target(vertical);
+      place(to); frame.style.opacity = 1;
+      // FLIP: start at the card, grow into place
+      const sx = from.width / to.width, sy = from.height / to.height;
+      frame.animate([
+        { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${sx}, ${sy})`, transformOrigin: '0 0', borderRadius: '14px' },
+        { transform: 'none', transformOrigin: '0 0', borderRadius: '10px' },
+      ], { duration: reduced ? 1 : 750, easing: 'cubic-bezier(.19,1,.22,1)' });
+      slot.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" title="CboysTV video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      pl.classList.add('open'); pl.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+    const close = () => {
+      if (!pl.classList.contains('open')) return;
+      slot.innerHTML = '';
+      pl.classList.remove('open'); pl.setAttribute('aria-hidden', 'true');
+      frame.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)' }], { duration: 300, easing: 'ease-in' }).onfinish = () => (frame.style.opacity = 0);
+      document.body.style.overflow = '';
+    };
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-yt]'); if (!b) return;
+      e.preventDefault(); open(b.dataset.yt, b.closest('.short, .ep') || b, b.hasAttribute('data-short'));
+    });
+    $('.player__close').addEventListener('click', close);
+    $('.player__scrim').addEventListener('click', close);
+    addEventListener('keydown', e => e.key === 'Escape' && close());
+    addEventListener('resize', () => pl.classList.contains('open') && place(target(frame.offsetHeight > frame.offsetWidth)));
+  }
+
   /* image fallback so broken hotlinks don't look broken */
   document.addEventListener('error', e => {
     if (e.target.tagName === 'IMG' && !e.target.dataset.fb) {

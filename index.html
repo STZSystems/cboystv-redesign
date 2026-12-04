@@ -72,8 +72,11 @@
           <circle cx="200" cy="200" r="196" class="r1" /><circle cx="200" cy="200" r="182" class="r2" /><circle cx="200" cy="200" r="168" class="r3" />
         </svg>
         <div class="hero__media">
-          <video autoplay muted loop playsinline poster="https://cboystv.com/cdn/shop/files/preview_images/67149169f50a4749b202ac399473b257.thumbnail.0000000000_800x.jpg">
+          <video class="reel is-on" autoplay muted playsinline poster="https://cboystv.com/cdn/shop/files/preview_images/67149169f50a4749b202ac399473b257.thumbnail.0000000000_800x.jpg">
             <source src="https://cboystv.com/cdn/shop/videos/c/vp/67149169f50a4749b202ac399473b257/67149169f50a4749b202ac399473b257.HD-1080p-4.8Mbps-103811613.mp4?v=0" type="video/mp4" />
+          </video>
+          <video class="reel" muted playsinline preload="auto" poster="https://cboystv.com/cdn/shop/files/preview_images/2b546f04e9744f17bdb040147f3613a7.thumbnail.0000000000_800x.jpg">
+            <source src="https://cboystv.com/cdn/shop/videos/c/vp/2b546f04e9744f17bdb040147f3613a7/2b546f04e9744f17bdb040147f3613a7.HD-1080p-4.8Mbps-103810649.mp4?v=0" type="video/mp4" />
           </video>
         </div>
       </div>
@@ -261,32 +264,67 @@
 
     <div class="ribbon ribbon--c" aria-hidden="true"><svg viewBox="0 0 1600 260" preserveAspectRatio="none"><path class="rb rb1"/><path class="rb rb2"/><path class="rb rb3"/></svg></div>
 
-    <!-- WATCH -->
-    <section class="watch" id="watch">
-      <div class="container">
-        <div class="section-head row">
-          <h2 class="split">LATEST FROM THE CHANNEL</h2>
-          <a href="https://www.youtube.com/@CboysTV" target="_blank" rel="noopener" class="link-arrow mono" data-hover>YouTube →</a>
+    <!-- WATCH: cinema -->
+    <section class="cinema" id="watch">
+      <div class="cinema__stage">
+        <video class="cinema__bg" autoplay muted loop playsinline preload="metadata"
+          poster="https://cboystv.com/cdn/shop/files/preview_images/2b546f04e9744f17bdb040147f3613a7.thumbnail.0000000000_800x.jpg">
+          <source src="https://cboystv.com/cdn/shop/videos/c/vp/2b546f04e9744f17bdb040147f3613a7/2b546f04e9744f17bdb040147f3613a7.HD-1080p-4.8Mbps-103810649.mp4?v=0" type="video/mp4" />
+        </video>
+        <div class="cinema__bars" aria-hidden="true"><i></i><i></i></div>
+        <div class="cinema__shade" aria-hidden="true"></div>
+        <div class="container cinema__content">
+          <p class="eyebrow mono"><span class="rec"></span> New episode · Out now</p>
+          <h2 class="cinema__title split">CHEAP SIDE BY SIDE CHALLENGE!</h2>
+          <p class="cinema__meta mono"><span data-views="1191723">1.2M</span> views · New videos every Thursday</p>
+          <div class="cinema__ctas">
+            <button class="btn btn--red" data-yt="xXaLruMCa60" data-hover>
+              <svg viewBox="0 0 24 24" class="fill"><path d="M8 5v14l11-7z"/></svg><span>Watch the episode</span>
+            </button>
+            <a class="btn btn--ghost" href="https://www.youtube.com/@CboysTV?sub_confirmation=1" target="_blank" rel="noopener" data-hover><span>Subscribe</span></a>
+          </div>
         </div>
-        <div class="videos">
-          <a class="video video--big reveal-up" href="https://www.youtube.com/@CboysTV" target="_blank" rel="noopener" data-hover>
-            <div class="video__thumb" style="--hue: 0"><img src="https://cboystv.com/cdn/shop/files/New-Hats-Banner.jpg?width=1600" alt="" loading="lazy" /></div>
-            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-            <div class="video__meta"><span class="mono">New episode</span><h3>Latest Episode — Your Video Title Here</h3></div>
-          </a>
-          <a class="video reveal-up" href="https://www.youtube.com/@CboysTV" target="_blank" rel="noopener" data-hover>
-            <div class="video__thumb"><img src="https://cboystv.com/cdn/shop/files/New-Graphic-Tees.jpg?width=900" alt="" loading="lazy" /></div>
-            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-            <div class="video__meta"><span class="mono">Video</span><h3>Recent Upload</h3></div>
-          </a>
-          <a class="video reveal-up" href="https://www.youtube.com/@CboysTV" target="_blank" rel="noopener" data-hover>
-            <div class="video__thumb"><img src="https://cboystv.com/cdn/shop/files/Fowl-Behavior-Hoodie-Back.jpg?width=900" alt="" loading="lazy" /></div>
-            <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-            <div class="video__meta"><span class="mono">Video</span><h3>Recent Upload</h3></div>
-          </a>
+        <div class="cinema__tc mono" aria-hidden="true"><span class="tc">00:00:00:00</span><span>CBOYSTV · CAM A</span></div>
+      </div>
+
+      <div class="container">
+        <div class="section-head row ep-head">
+          <h2 class="split">LATEST EPISODES</h2>
+          <a href="https://www.youtube.com/@CboysTV/videos" target="_blank" rel="noopener" class="link-arrow mono" data-hover>All videos on YouTube →</a>
+        </div>
+        <div class="episodes">
+          <button class="ep reveal-up" data-yt="q6B9v4VgJs4" data-hover>
+            <div class="ep__thumb"><img src="https://i.ytimg.com/vi/q6B9v4VgJs4/maxresdefault.jpg" alt="" loading="lazy" /><span class="ep__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+            <div class="ep__info"><span class="mono">3.8M views · Nov 26</span><h3>The Fake Hoonicorn is Back!</h3></div>
+          </button>
+          <button class="ep reveal-up" data-yt="KyJgO4lns-w" data-hover>
+            <div class="ep__thumb"><img src="https://i.ytimg.com/vi/KyJgO4lns-w/maxresdefault.jpg" alt="" loading="lazy" /><span class="ep__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+            <div class="ep__info"><span class="mono">3.6M views · Nov 20</span><h3>Twin Driving Car! (Drives Both Ways)</h3></div>
+          </button>
+          <button class="ep reveal-up" data-yt="a4G4WsIF_XE" data-hover>
+            <div class="ep__thumb"><img src="https://i.ytimg.com/vi/a4G4WsIF_XE/maxresdefault.jpg" alt="" loading="lazy" /><span class="ep__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+            <div class="ep__info"><span class="mono">2.2M views · Nov 30</span><h3>CboysTV Car Collection Tour (Over 200 Vehicles)</h3></div>
+          </button>
+        </div>
+
+        <div class="section-head row shorts-head">
+          <h2 class="split">SHORTS</h2>
+          <div class="shorts__nav">
+            <button class="round" data-dir="-1" aria-label="Previous shorts" data-hover>←</button>
+            <button class="round" data-dir="1" aria-label="Next shorts" data-hover>→</button>
+          </div>
         </div>
       </div>
+      <div class="shorts">
+        <div class="shorts__track"></div>
+      </div>
     </section>
+
+    <!-- Video pop-up player -->
+    <div class="player" aria-hidden="true">
+      <div class="player__scrim"></div>
+      <div class="player__frame"><button class="player__close" aria-label="Close video">✕</button><div class="player__slot"></div></div>
+    </div>
 
     <!-- NEWSLETTER -->
     <section class="join">

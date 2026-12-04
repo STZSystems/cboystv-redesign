@@ -16,10 +16,11 @@ Uses the real CboysTV logo and the store's own giveaway video, products and cate
 - **Ring-dial countdown**: Christmas Gift Weekend time left shown as glowing rings with orbiting dashes; each number spins in when it changes.
 - **Swirling borders**: buttons, the logo plate, prize cards, product cards and category tiles have a conic-gradient edge that spins.
 - **Liquid hover**: category, brand and video images ripple like liquid when hovered, then settle.
+- **Their videos, front and centre**: the hero plays both of the store's giveaway clips back to back with a slow crossfade. A full-width episode banner plays their clip behind the newest episode title, with letterbox bars that open and a running timecode. Below it are their latest full episodes and a swipeable Shorts rail with real titles and view counts. Clicking any of them opens the YouTube video in a pop-up player that grows out of the card you clicked.
 - **Swirl cursor trail**, a scroll-reactive marquee, products that spiral into view, fly-to-cart, a slide-out cart, a sideways-scrolling brands section, a mobile menu and reduced-motion support.
 
 ## Notes
 
 - Product names, prices and photos come from cboystv.com and are loaded from its CDN only to show the design. All rights belong to CboysTV.
-- Prize details, stats and video titles are placeholders to be replaced with real content.
+- Video titles, view counts and dates are real (from the CboysTV YouTube channel, early December 2026). Prize details and the hero stats are placeholders.
 - On a real build this design would become a Shopify theme (Liquid sections), so the store's products, cart and checkout keep working.
